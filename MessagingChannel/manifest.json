@@ -1,0 +1,361 @@
+{
+  "project": "experiments/certora_reverify/projects/MessagingChannel",
+  "contract": "MessagingChannel",
+  "spec": "MessagingChannel.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "reconstructed",
+    "spec": "MessagingChannel.spec",
+    "rules": {
+      "verifySetsCorrectPayloadHash": {
+        "class": "reconstructed",
+        "report_property": "EndpointV2.sol property 18: \"Integrity of the function deliver()/verify(): Sets the correct payload hash into the right message origin and receiver.\" (verified)"
+      },
+      "outboundNonceIncrementsByOne": {
+        "class": "reconstructed",
+        "report_property": "\"The outbound nonce can only increase by 1 at a time (or stay the same).\" (verified)"
+      },
+      "outboundNonceChangesOnlyItsOwnTriplet": {
+        "class": "reconstructed",
+        "report_property": "\"Any action can only change the outbound nonce for at most a single triplet of sender, dst eid and receiver at a time.\" (verified)"
+      }
+    },
+    "problems": [],
+    "counts": {
+      "reconstructed": 3
+    },
+    "claim": "NOT a re-verification: 3 rule(s) reconstructed from report prose"
+  },
+  "generated": [
+    {
+      "contract": "MessagingChannelVerifySetsCorrectPayloadHash",
+      "file": "MessagingChannelVerifySetsCorrectPayloadHash.sol",
+      "rule": "verifySetsCorrectPayloadHash",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/verifySetsCorrectPayloadHash CONTRACT=MessagingChannelVerifySetsCorrectPayloadHash OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 10,
+          "pass_canary": 11,
+          "cvl": "(harnessInboundPayloadHash(receiver, srcEid, sender, nonce) == payloadHash)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/verifySetsCorrectPayloadHash",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "EndpointV2.sol property 18: \"Integrity of the function deliver()/verify(): Sets the correct payload hash into the right message origin and receiver.\" (verified)"
+      }
+    },
+    {
+      "contract": "MessagingChannelVerifySetsCorrectPayloadHashVacuity",
+      "file": "MessagingChannelVerifySetsCorrectPayloadHashVacuity.sol",
+      "rule": "verifySetsCorrectPayloadHash",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/verifySetsCorrectPayloadHash CONTRACT=MessagingChannelVerifySetsCorrectPayloadHashVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 10,
+          "pass_canary": 11,
+          "cvl": "(harnessInboundPayloadHash(receiver, srcEid, sender, nonce) == payloadHash)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/verifySetsCorrectPayloadHash",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "EndpointV2.sol property 18: \"Integrity of the function deliver()/verify(): Sets the correct payload hash into the right message origin and receiver.\" (verified)"
+      }
+    },
+    {
+      "contract": "MessagingChannelOutboundNonceIncrementsByOne",
+      "file": "MessagingChannelOutboundNonceIncrementsByOne.sol",
+      "rule": "outboundNonceIncrementsByOne",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/outboundNonceIncrementsByOne CONTRACT=MessagingChannelOutboundNonceIncrementsByOne OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 11,
+          "pass_canary": 12,
+          "cvl": "(uint256(afterNonce) == (uint256(beforeNonce) + 1))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(uint256(returned) == uint256(afterNonce))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/outboundNonceIncrementsByOne",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "\"The outbound nonce can only increase by 1 at a time (or stay the same).\" (verified)"
+      }
+    },
+    {
+      "contract": "MessagingChannelOutboundNonceIncrementsByOneVacuity",
+      "file": "MessagingChannelOutboundNonceIncrementsByOneVacuity.sol",
+      "rule": "outboundNonceIncrementsByOne",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/outboundNonceIncrementsByOne CONTRACT=MessagingChannelOutboundNonceIncrementsByOneVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 11,
+          "pass_canary": 12,
+          "cvl": "(uint256(afterNonce) == (uint256(beforeNonce) + 1))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(uint256(returned) == uint256(afterNonce))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/outboundNonceIncrementsByOne",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "\"The outbound nonce can only increase by 1 at a time (or stay the same).\" (verified)"
+      }
+    },
+    {
+      "contract": "MessagingChannelOutboundNonceChangesOnlyItsOwnTriplet",
+      "file": "MessagingChannelOutboundNonceChangesOnlyItsOwnTriplet.sol",
+      "rule": "outboundNonceChangesOnlyItsOwnTriplet",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/outboundNonceChangesOnlyItsOwnTriplet CONTRACT=MessagingChannelOutboundNonceChangesOnlyItsOwnTriplet OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "(uint256(beforeNonce) == uint256(afterNonce))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/outboundNonceChangesOnlyItsOwnTriplet",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "\"Any action can only change the outbound nonce for at most a single triplet of sender, dst eid and receiver at a time.\" (verified)"
+      }
+    },
+    {
+      "contract": "MessagingChannelOutboundNonceChangesOnlyItsOwnTripletVacuity",
+      "file": "MessagingChannelOutboundNonceChangesOnlyItsOwnTripletVacuity.sol",
+      "rule": "outboundNonceChangesOnlyItsOwnTriplet",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MessagingChannel/generated/outboundNonceChangesOnlyItsOwnTriplet CONTRACT=MessagingChannelOutboundNonceChangesOnlyItsOwnTripletVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "(uint256(beforeNonce) == uint256(afterNonce))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "skip",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "burn",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "nilify",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "burn left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "nilify left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/outboundNonceChangesOnlyItsOwnTriplet",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "\"Any action can only change the outbound nonce for at most a single triplet of sender, dst eid and receiver at a time.\" (verified)"
+      }
+    }
+  ]
+}

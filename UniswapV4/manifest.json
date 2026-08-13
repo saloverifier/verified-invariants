@@ -1,0 +1,640 @@
+{
+  "project": "experiments/certora_reverify/projects/UniswapV4",
+  "contract": "ProtocolFeeLibrary",
+  "spec": "LibrariesTest/ProtocolFeeLibraryTest.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "LibrariesTest/ProtocolFeeLibraryTest.spec",
+    "rules": {
+      "test_getZeroForOneFee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      },
+      "test_FV_getZeroForOneFee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      },
+      "test_getOneForZeroFee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      },
+      "test_FV_getOneForZeroFee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      },
+      "test_FV_isValidProtocolFee_fee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 3,
+        "asserts_here": 3
+      },
+      "test_FV_calculateSwapFee": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 4,
+        "asserts_here": 4
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/v4-core"
+    },
+    "counts": {
+      "verbatim": 6
+    },
+    "claim": "re-verification of 6 upstream rule(s), 0 dropped"
+  },
+  "generated": [
+    {
+      "contract": "UniswapV4Test_getZeroForOneFee",
+      "file": "UniswapV4Test_getZeroForOneFee.sol",
+      "rule": "test_getZeroForOneFee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_getZeroForOneFee CONTRACT=UniswapV4Test_getZeroForOneFee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getZeroForOneFee(fee) == MAX_PROTOCOL_FEE())"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_getZeroForOneFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_getZeroForOneFeeVacuity",
+      "file": "UniswapV4Test_getZeroForOneFeeVacuity.sol",
+      "rule": "test_getZeroForOneFee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_getZeroForOneFee CONTRACT=UniswapV4Test_getZeroForOneFeeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getZeroForOneFee(fee) == MAX_PROTOCOL_FEE())"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_getZeroForOneFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_getZeroForOneFee",
+      "file": "UniswapV4Test_FV_getZeroForOneFee.sol",
+      "rule": "test_FV_getZeroForOneFee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_getZeroForOneFee CONTRACT=UniswapV4Test_FV_getZeroForOneFee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getZeroForOneFee(fee) == uint24((uint256(fee) % 4096)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_getZeroForOneFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_getZeroForOneFeeVacuity",
+      "file": "UniswapV4Test_FV_getZeroForOneFeeVacuity.sol",
+      "rule": "test_FV_getZeroForOneFee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_getZeroForOneFee CONTRACT=UniswapV4Test_FV_getZeroForOneFeeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getZeroForOneFee(fee) == uint24((uint256(fee) % 4096)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_getZeroForOneFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_getOneForZeroFee",
+      "file": "UniswapV4Test_getOneForZeroFee.sol",
+      "rule": "test_getOneForZeroFee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_getOneForZeroFee CONTRACT=UniswapV4Test_getOneForZeroFee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getOneForZeroFee(fee) == uint24((MAX_PROTOCOL_FEE() - 1)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_getOneForZeroFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_getOneForZeroFeeVacuity",
+      "file": "UniswapV4Test_getOneForZeroFeeVacuity.sol",
+      "rule": "test_getOneForZeroFee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_getOneForZeroFee CONTRACT=UniswapV4Test_getOneForZeroFeeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(getOneForZeroFee(fee) == uint24((MAX_PROTOCOL_FEE() - 1)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_getOneForZeroFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_getOneForZeroFee",
+      "file": "UniswapV4Test_FV_getOneForZeroFee.sol",
+      "rule": "test_FV_getOneForZeroFee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_getOneForZeroFee CONTRACT=UniswapV4Test_FV_getOneForZeroFee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(uint256(getOneForZeroFee(fee)) == uint256((uint256(fee) >> 12)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_getOneForZeroFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_getOneForZeroFeeVacuity",
+      "file": "UniswapV4Test_FV_getOneForZeroFeeVacuity.sol",
+      "rule": "test_FV_getOneForZeroFee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_getOneForZeroFee CONTRACT=UniswapV4Test_FV_getOneForZeroFeeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(uint256(getOneForZeroFee(fee)) == uint256((uint256(fee) >> 12)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_getOneForZeroFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_isValidProtocolFee_fee",
+      "file": "UniswapV4Test_FV_isValidProtocolFee_fee.sol",
+      "rule": "test_FV_isValidProtocolFee_fee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_isValidProtocolFee_fee CONTRACT=UniswapV4Test_FV_isValidProtocolFee_fee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(!isValidProtocolFee(fee))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "isValidProtocolFee(fee)"
+        },
+        {
+          "index": 2,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "true"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_isValidProtocolFee_fee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 3,
+        "asserts_here": 3
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_isValidProtocolFee_feeVacuity",
+      "file": "UniswapV4Test_FV_isValidProtocolFee_feeVacuity.sol",
+      "rule": "test_FV_isValidProtocolFee_fee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_isValidProtocolFee_fee CONTRACT=UniswapV4Test_FV_isValidProtocolFee_feeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 5,
+          "pass_canary": 6,
+          "cvl": "(!isValidProtocolFee(fee))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "isValidProtocolFee(fee)"
+        },
+        {
+          "index": 2,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "true"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_isValidProtocolFee_fee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 3,
+        "asserts_here": 3
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_calculateSwapFee",
+      "file": "UniswapV4Test_FV_calculateSwapFee.sol",
+      "rule": "test_FV_calculateSwapFee",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_calculateSwapFee CONTRACT=UniswapV4Test_FV_calculateSwapFee OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "(uint256(swapFee) <= MAX_LP_FEE())"
+        },
+        {
+          "index": 1,
+          "violation_canary": 11,
+          "pass_canary": 12,
+          "cvl": "(uint256(swapFee) == MAX_LP_FEE())"
+        },
+        {
+          "index": 2,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "(uint256(swapFee) == expectedSwapFee)"
+        },
+        {
+          "index": 3,
+          "violation_canary": 16,
+          "pass_canary": 17,
+          "cvl": "(uint256(swapFee) >= uint256(self))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): CVL helper mulDivUpCVL asserts `(z != 0)`; lowered to require(), which prunes the path instead of reporting it"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_calculateSwapFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 4,
+        "asserts_here": 4
+      }
+    },
+    {
+      "contract": "UniswapV4Test_FV_calculateSwapFeeVacuity",
+      "file": "UniswapV4Test_FV_calculateSwapFeeVacuity.sol",
+      "rule": "test_FV_calculateSwapFee",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/UniswapV4/generated/test_FV_calculateSwapFee CONTRACT=UniswapV4Test_FV_calculateSwapFeeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "(uint256(swapFee) <= MAX_LP_FEE())"
+        },
+        {
+          "index": 1,
+          "violation_canary": 11,
+          "pass_canary": 12,
+          "cvl": "(uint256(swapFee) == MAX_LP_FEE())"
+        },
+        {
+          "index": 2,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "(uint256(swapFee) == expectedSwapFee)"
+        },
+        {
+          "index": 3,
+          "violation_canary": 16,
+          "pass_canary": 17,
+          "cvl": "(uint256(swapFee) >= uint256(self))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): CVL helper mulDivUpCVL asserts `(z != 0)`; lowered to require(), which prunes the path instead of reporting it"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStoreSwapFee",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/test_FV_calculateSwapFee",
+      "provenance": {
+        "class": "verbatim",
+        "verbatim_text": true,
+        "asserts_upstream": 4,
+        "asserts_here": 4
+      }
+    }
+  ]
+}

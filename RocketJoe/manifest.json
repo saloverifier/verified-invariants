@@ -1,0 +1,275 @@
+{
+  "project": "experiments/certora_reverify/projects/RocketJoe",
+  "contract": "RocketJoeStaking",
+  "spec": "RocketJoeStaking.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "RocketJoeStaking.spec",
+    "rules": {
+      "RJPS_only_owner_and_function": {
+        "class": "dropped",
+        "why": "assumes `is_initialized()` and `not_initializing()` through `requireInvariant`; both are ghost-backed invariants this subset cannot express, so the assumption cannot be discharged. It is also CVL1: its method literals are spelled `updateEmissionRate(uint256).selector`, without the `sig:` keyword the parser needs to tell a method literal from a call."
+      },
+      "userInfo_amount_safe_mutate": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "pending_reward_decreased_only_user": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "staking_non_trivial_rJoe": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "staking_trivial_on_zero_time": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "longer_stake_greater_return": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "additivity_withdraw": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "additivity_deposit": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "verify_deposit": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "verify_withdraw": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "updatePool_contained": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "verify_emergencyWithdraw": {
+        "class": "dropped",
+        "why": "drives the JOE/rJOE ERC20 pair through `DISPATCHER(true)` summaries and `using DummyERC20Impl as joe`; the harness deploys a single contract and has no equivalent of Certora `link` (DESIGN.md gap #6)."
+      },
+      "deposit_no_frontrunning": {
+        "class": "dropped",
+        "why": "front-running rules compare two call orderings of the same operations; the harness executes one straight-line sequence."
+      },
+      "withdraw_no_frontrunning": {
+        "class": "dropped",
+        "why": "front-running rules compare two call orderings of the same operations; the harness executes one straight-line sequence."
+      },
+      "is_initialized": {
+        "class": "dropped",
+        "why": "invariant over the upgradeable-initializer state, which the engine's zero storage fixes rather than havocs \u2014 it would hold trivially."
+      },
+      "not_initializing": {
+        "class": "dropped",
+        "why": "invariant over the upgradeable-initializer state, which the engine's zero storage fixes rather than havocs \u2014 it would hold trivially."
+      },
+      "balanceOf_Joe_eq_totalJoeStaked": {
+        "class": "dropped",
+        "why": "relates the contract's accounting to an external ERC20 balance; no `link` equivalent."
+      },
+      "user_balances_less_than_totalJoeStaked": {
+        "class": "dropped",
+        "why": "relates the contract's accounting to an external ERC20 balance; no `link` equivalent."
+      },
+      "verify_updateEmissionRate": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env"
+        ]
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/rocket-joe"
+    },
+    "counts": {
+      "dropped": 18,
+      "adapted": 1
+    },
+    "claim": "re-verification of 1 upstream rule(s), 18 dropped"
+  },
+  "generated": [
+    {
+      "contract": "RocketJoeVerify_updateEmissionRate",
+      "file": "RocketJoeVerify_updateEmissionRate.sol",
+      "rule": "verify_updateEmissionRate",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/RocketJoe/generated/verify_updateEmissionRate CONTRACT=RocketJoeVerify_updateEmissionRate OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(harnessRJoePerSec() == emissionRate)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "updateEmissionRate",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "(no call)",
+            "canary": 4
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "deposit",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "emergencyWithdraw",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "initialize",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "renounceOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "transferOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "updatePool",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "withdraw",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "deposit left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "emergencyWithdraw left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "initialize left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "renounceOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "transferOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "updatePool left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "withdraw left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/verify_updateEmissionRate",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env"
+        ]
+      }
+    },
+    {
+      "contract": "RocketJoeVerify_updateEmissionRateVacuity",
+      "file": "RocketJoeVerify_updateEmissionRateVacuity.sol",
+      "rule": "verify_updateEmissionRate",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/RocketJoe/generated/verify_updateEmissionRate CONTRACT=RocketJoeVerify_updateEmissionRateVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(harnessRJoePerSec() == emissionRate)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "updateEmissionRate",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "(no call)",
+            "canary": 4
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "deposit",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "emergencyWithdraw",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "initialize",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "renounceOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "transferOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "updatePool",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "withdraw",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "deposit left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "emergencyWithdraw left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "initialize left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "renounceOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "transferOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "updatePool left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "withdraw left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/verify_updateEmissionRate",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env"
+        ]
+      }
+    }
+  ]
+}

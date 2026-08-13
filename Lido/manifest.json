@@ -1,0 +1,199 @@
+{
+  "project": "experiments/certora_reverify/projects/Lido",
+  "contract": "DepositSecurityModule",
+  "spec": "DepositSecurityModule.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "DepositSecurityModule.spec",
+    "rules": {
+      "quorumLeGuardian": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "upstream declares `invariant quorumLeGuardian(env e, method f)`; the env/method parameters are vestigial (the body mentions neither) and are dropped. `getGuardianLength()` is supplied by conf `harness`, mirroring Lido's own DepositSecurityModuleHarness. conf `dispatch` narrows the preservation obligation to the three methods that write `quorum` or `guardians`; the other eight external methods are listed in manifest `dropped_arms` and are NOT checked, which is the weakening. Expect a VIOLATED verdict: current `setGuardianQuorum` documents that quorum may exceed the guardian count. Dispatch is STATEFUL at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own argument pool and its own no-call arm, so the run covers every call sequence of length 0, 1 and 2 from the setup state \u2014 the empty one being CVL's `init` obligation. It is still a bounded reading of upstream's induction over all reachable states, not that induction itself.",
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding",
+          "dispatch-quantification"
+        ]
+      },
+      "depositBufferEtherRevertCheck": {
+        "class": "dropped",
+        "why": "passes three `DSMH.Signature` structs to `depositBufferedEther`; no cheatcode havocs a struct, so the call's arguments cannot be built."
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/lido-dao"
+    },
+    "counts": {
+      "weakened": 1,
+      "dropped": 1
+    },
+    "claim": "re-verification of 1 upstream rule(s), 1 dropped"
+  },
+  "generated": [
+    {
+      "contract": "LidoQuorumLeGuardian",
+      "file": "LidoQuorumLeGuardian.sol",
+      "rule": "quorumLeGuardian",
+      "kind": "invariant-dispatch",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Lido/generated/quorumLeGuardian CONTRACT=LidoQuorumLeGuardian OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "(harnessGuardianLength() >= this.getGuardianQuorum())"
+        }
+      ],
+      "dispatch": [
+        {
+          "name": "setGuardianQuorum",
+          "entered_canary": 2,
+          "canary": 3
+        },
+        {
+          "name": "addGuardian",
+          "entered_canary": 4,
+          "canary": 5
+        },
+        {
+          "name": "removeGuardian",
+          "entered_canary": 6,
+          "canary": 7
+        },
+        {
+          "name": "(no call)",
+          "canary": 8
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "addGuardians",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "depositBufferedEther",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "pauseDeposits",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "setMaxOperatorsPerUnvetting",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "setOwner",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "setPauseIntentValidityPeriodBlocks",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "unpauseDeposits",
+          "why": "excluded by conf"
+        },
+        {
+          "name": "unvetSigningKeys",
+          "why": "excluded by conf"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): addGuardians left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): depositBufferedEther left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): pauseDeposits left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): setMaxOperatorsPerUnvetting left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): setOwner left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): setPauseIntentValidityPeriodBlocks left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): unpauseDeposits left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it",
+        "TODO(agent): unvetSigningKeys left out of dispatch by conf `dispatch`/`dispatch_exclude`; the quantifier does not range over it"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "setGuardianQuorum",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addGuardian",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "removeGuardian",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "(no call)",
+            "canary": 8
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "addGuardians",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "depositBufferedEther",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "pauseDeposits",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "setMaxOperatorsPerUnvetting",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "setOwner",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "setPauseIntentValidityPeriodBlocks",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "unpauseDeposits",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "unvetSigningKeys",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/quorumLeGuardian",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "upstream declares `invariant quorumLeGuardian(env e, method f)`; the env/method parameters are vestigial (the body mentions neither) and are dropped. `getGuardianLength()` is supplied by conf `harness`, mirroring Lido's own DepositSecurityModuleHarness. conf `dispatch` narrows the preservation obligation to the three methods that write `quorum` or `guardians`; the other eight external methods are listed in manifest `dropped_arms` and are NOT checked, which is the weakening. Expect a VIOLATED verdict: current `setGuardianQuorum` documents that quorum may exceed the guardian count. Dispatch is STATEFUL at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own argument pool and its own no-call arm, so the run covers every call sequence of length 0, 1 and 2 from the setup state \u2014 the empty one being CVL's `init` obligation. It is still a bounded reading of upstream's induction over all reachable states, not that induction itself.",
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding",
+          "dispatch-quantification"
+        ]
+      }
+    }
+  ]
+}

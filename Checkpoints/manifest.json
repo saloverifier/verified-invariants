@@ -1,0 +1,105 @@
+{
+  "project": "experiments/certora_reverify/projects/Checkpoints",
+  "contract": "Checkpoints",
+  "spec": "Checkpoints.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "reconstructed",
+    "spec": "Checkpoints.spec",
+    "rules": {
+      "push256_Integrity": {
+        "class": "reconstructed",
+        "report_property": "Checkpoints module, P-01 push256_Integrity: after push(key, value), latest() returns value"
+      }
+    },
+    "problems": [],
+    "counts": {
+      "reconstructed": 1
+    },
+    "claim": "NOT a re-verification: 1 rule(s) reconstructed from report prose"
+  },
+  "generated": [
+    {
+      "contract": "CheckpointsPush256_Integrity",
+      "file": "CheckpointsPush256_Integrity.sol",
+      "rule": "push256_Integrity",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Checkpoints/generated/push256_Integrity CONTRACT=CheckpointsPush256_Integrity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(harnessLatest() == value)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessPush",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/push256_Integrity",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "Checkpoints module, P-01 push256_Integrity: after push(key, value), latest() returns value"
+      }
+    },
+    {
+      "contract": "CheckpointsPush256_IntegrityVacuity",
+      "file": "CheckpointsPush256_IntegrityVacuity.sol",
+      "rule": "push256_Integrity",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Checkpoints/generated/push256_Integrity CONTRACT=CheckpointsPush256_IntegrityVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(harnessLatest() == value)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessPush",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/push256_Integrity",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "Checkpoints module, P-01 push256_Integrity: after push(key, value), latest() returns value"
+      }
+    }
+  ]
+}

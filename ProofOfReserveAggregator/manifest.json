@@ -1,0 +1,180 @@
+{
+  "project": "experiments/certora_reverify/projects/ProofOfReserveAggregator",
+  "contract": "ProofOfReserveAggregator",
+  "spec": "ProofOfReserveAggregator.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "ProofOfReserveAggregator.spec",
+    "rules": {
+      "PoRFeedChange": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 4,
+        "asserts_here": 1,
+        "why": "upstream drives the parametric call through the CVL helper `call_f_with_params(f, e, \u2026)`, a `function` that takes a `method` parameter and dispatches on `f.selector` inside its own body. The emitter inlines CVL functions but cannot inline one whose method parameter is the rule's quantifier, so the universal over `method f` is INSTANTIATED at the single witness f = enableProofOfReserveFeed and only that selector's implication is kept. NOT covered: the disable arm, the enable-with-bridge-wrapper arm, and \u2014 the biggest loss \u2014 the catch-all arm asserting that every OTHER method leaves feed and bridgeWrapper unchanged. conf `setup` gives the harness ownership, since the engine runs no constructor and the onlyOwner entry point is otherwise unreachable.",
+        "adaptations": [
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "notAllReservesBacked_UnbackedArry_Correlation": {
+        "class": "dropped",
+        "why": "takes an `address[]` argument and calls the harness-only `areAllReservesBackedCorrelation`; dynamic arrays of a non-struct type cannot be havoc'd."
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/aave-proof-of-reserve"
+    },
+    "counts": {
+      "weakened": 1,
+      "dropped": 1
+    },
+    "claim": "re-verification of 1 upstream rule(s), 1 dropped"
+  },
+  "generated": [
+    {
+      "contract": "ProofOfReserveAggregatorPoRFeedChange",
+      "file": "ProofOfReserveAggregatorPoRFeedChange.sol",
+      "rule": "PoRFeedChange",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/ProofOfReserveAggregator/generated/PoRFeedChange CONTRACT=ProofOfReserveAggregatorPoRFeedChange OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "((feedAfter != address(uint160(0))) && (feedAfter == PoRFeed))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "disableProofOfReserveFeed",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "(no call)",
+            "canary": 4
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "enableProofOfReserveFeed",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "enableProofOfReserveFeedWithBridgeWrapper",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "renounceOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "transferOwnership",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "enableProofOfReserveFeed left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "enableProofOfReserveFeedWithBridgeWrapper left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "renounceOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "transferOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/PoRFeedChange",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 4,
+        "asserts_here": 1,
+        "why": "upstream drives the parametric call through the CVL helper `call_f_with_params(f, e, \u2026)`, a `function` that takes a `method` parameter and dispatches on `f.selector` inside its own body. The emitter inlines CVL functions but cannot inline one whose method parameter is the rule's quantifier, so the universal over `method f` is INSTANTIATED at the single witness f = enableProofOfReserveFeed and only that selector's implication is kept. NOT covered: the disable arm, the enable-with-bridge-wrapper arm, and \u2014 the biggest loss \u2014 the catch-all arm asserting that every OTHER method leaves feed and bridgeWrapper unchanged. conf `setup` gives the harness ownership, since the engine runs no constructor and the onlyOwner entry point is otherwise unreachable.",
+        "adaptations": [
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "ProofOfReserveAggregatorPoRFeedChangeVacuity",
+      "file": "ProofOfReserveAggregatorPoRFeedChangeVacuity.sol",
+      "rule": "PoRFeedChange",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/ProofOfReserveAggregator/generated/PoRFeedChange CONTRACT=ProofOfReserveAggregatorPoRFeedChangeVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "((feedAfter != address(uint160(0))) && (feedAfter == PoRFeed))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "disableProofOfReserveFeed",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "(no call)",
+            "canary": 4
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "enableProofOfReserveFeed",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "enableProofOfReserveFeedWithBridgeWrapper",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "renounceOwnership",
+            "why": "excluded by conf"
+          },
+          {
+            "name": "transferOwnership",
+            "why": "excluded by conf"
+          }
+        ],
+        "notes": [
+          "enableProofOfReserveFeed left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "enableProofOfReserveFeedWithBridgeWrapper left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "renounceOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it",
+          "transferOwnership left out of dispatch by conf `dispatch`/`dispatch_exclude`; the prologue does not range over it"
+        ]
+      },
+      "gates": {},
+      "dir": "generated/PoRFeedChange",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 4,
+        "asserts_here": 1,
+        "why": "upstream drives the parametric call through the CVL helper `call_f_with_params(f, e, \u2026)`, a `function` that takes a `method` parameter and dispatches on `f.selector` inside its own body. The emitter inlines CVL functions but cannot inline one whose method parameter is the rule's quantifier, so the universal over `method f` is INSTANTIATED at the single witness f = enableProofOfReserveFeed and only that selector's implication is kept. NOT covered: the disable arm, the enable-with-bridge-wrapper arm, and \u2014 the biggest loss \u2014 the catch-all arm asserting that every OTHER method leaves feed and bridgeWrapper unchanged. conf `setup` gives the harness ownership, since the engine runs no constructor and the onlyOwner entry point is otherwise unreachable.",
+        "adaptations": [
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    }
+  ]
+}

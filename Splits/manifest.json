@@ -1,0 +1,727 @@
+{
+  "project": "experiments/certora_reverify/projects/Splits",
+  "contract": "Splits",
+  "spec": "Splits.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "Splits.spec",
+    "rules": {
+      "correctnessOfSplitResults": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "splittableOfNonReceiverNotAffectedByGive": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "correctnessOfHashSplits": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "the `length1 == length2` conjunct of upstream's consequent is discharged by construction rather than checked: both havoc'd arrays have length loop_iter, so the rule cannot see a hash collision between lists of DIFFERENT length. The field-equality conjuncts and the implication's direction (hash equality => input equality, i.e. injectivity) are upstream's.",
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "moneyNotLostOrCreatedDuringSplit": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "assetsDoNotInterfereEachOther": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 6,
+        "asserts_here": 6,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "splitReceiverShouldGetMoneyUponSplit": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      },
+      "sameReturnOfSplitAndSplitResults": {
+        "class": "dropped",
+        "why": "needs upstream's two-receiver configuration (`require length == 2`); carried by projects/SplitsTwoReceivers at loop_iter 2."
+      },
+      "equalSplitWeightsResultEqualSplittableIncrease": {
+        "class": "dropped",
+        "why": "two-receiver configuration; carried by projects/SplitsTwoReceivers at loop_iter 2."
+      },
+      "correctnessOfSplit": {
+        "class": "dropped",
+        "why": "asserts over `split`'s effect on splittable/collectable using the DripsHub-era `collect` surface the current code no longer exposes as specified; not translated rather than restated."
+      },
+      "integrityOfCollect": {
+        "class": "dropped",
+        "why": "`collect()` lives on DripsHub, not on Splits \u2014 outside this project's contract (DESIGN.md gap #6: no Certora `link`)."
+      },
+      "correctnessOfGive": {
+        "class": "dropped",
+        "why": "same as integrityOfCollect: drives the DripsHub-level give/collect surface, not Splits."
+      },
+      "integrityOfSplit": {
+        "class": "dropped",
+        "why": "same DripsHub-level surface."
+      },
+      "revertCharacteristicsOfCollect": {
+        "class": "dropped",
+        "why": "`collect()` lives on DripsHub, not on Splits \u2014 outside this project's contract, like the other DripsHub-level rules here."
+      },
+      "cannotFrontRunSplitGeneralCase": {
+        "class": "dropped",
+        "why": "front-running rules compare two alternative CALL ORDERINGS of the same operations; the harness executes one straight-line sequence and has no way to express 'the same state reached by a different order'."
+      },
+      "cannotFrontRunSplitDifferentUsers": {
+        "class": "dropped",
+        "why": "front-running rules compare two alternative CALL ORDERINGS of the same operations; the harness executes one straight-line sequence and has no way to express 'the same state reached by a different order'."
+      },
+      "cannotFrontRunSplitTwoSameUsers": {
+        "class": "dropped",
+        "why": "front-running rules compare two alternative CALL ORDERINGS of the same operations; the harness executes one straight-line sequence and has no way to express 'the same state reached by a different order'."
+      },
+      "cannotFrontRunSplitThreeSameUsers": {
+        "class": "dropped",
+        "why": "front-running rules compare two alternative CALL ORDERINGS of the same operations; the harness executes one straight-line sequence and has no way to express 'the same state reached by a different order'."
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/drips-contracts"
+    },
+    "counts": {
+      "adapted": 5,
+      "weakened": 1,
+      "dropped": 11
+    },
+    "claim": "re-verification of 6 upstream rule(s), 11 dropped"
+  },
+  "generated": [
+    {
+      "contract": "SplitsCorrectnessOfSplitResults",
+      "file": "SplitsCorrectnessOfSplitResults.sol",
+      "rule": "correctnessOfSplitResults",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/correctnessOfSplitResults CONTRACT=SplitsCorrectnessOfSplitResults OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "(uint256(amount) == (uint256(collectableAmt) + uint256(splitAmt)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/correctnessOfSplitResults",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsCorrectnessOfSplitResultsVacuity",
+      "file": "SplitsCorrectnessOfSplitResultsVacuity.sol",
+      "rule": "correctnessOfSplitResults",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/correctnessOfSplitResults CONTRACT=SplitsCorrectnessOfSplitResultsVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 9,
+          "pass_canary": 10,
+          "cvl": "(uint256(amount) == (uint256(collectableAmt) + uint256(splitAmt)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/correctnessOfSplitResults",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsSplittableOfNonReceiverNotAffectedByGive",
+      "file": "SplitsSplittableOfNonReceiverNotAffectedByGive.sol",
+      "rule": "splittableOfNonReceiverNotAffectedByGive",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/splittableOfNonReceiverNotAffectedByGive CONTRACT=SplitsSplittableOfNonReceiverNotAffectedByGive OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(uint256(splittableAfter) == uint256(splittableBefore))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/splittableOfNonReceiverNotAffectedByGive",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsSplittableOfNonReceiverNotAffectedByGiveVacuity",
+      "file": "SplitsSplittableOfNonReceiverNotAffectedByGiveVacuity.sol",
+      "rule": "splittableOfNonReceiverNotAffectedByGive",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/splittableOfNonReceiverNotAffectedByGive CONTRACT=SplitsSplittableOfNonReceiverNotAffectedByGiveVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(uint256(splittableAfter) == uint256(splittableBefore))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/splittableOfNonReceiverNotAffectedByGive",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsCorrectnessOfHashSplits",
+      "file": "SplitsCorrectnessOfHashSplits.sol",
+      "rule": "correctnessOfHashSplits",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/correctnessOfHashSplits CONTRACT=SplitsCorrectnessOfHashSplits OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 8,
+          "pass_canary": 9,
+          "cvl": "(!((receiversHash1 == receiversHash2)) || (((receivers1[0].accountId == receivers2[0].accountId) && (receivers1[0].weight == receivers2[0].weight))))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/correctnessOfHashSplits",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "the `length1 == length2` conjunct of upstream's consequent is discharged by construction rather than checked: both havoc'd arrays have length loop_iter, so the rule cannot see a hash collision between lists of DIFFERENT length. The field-equality conjuncts and the implication's direction (hash equality => input equality, i.e. injectivity) are upstream's.",
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsCorrectnessOfHashSplitsVacuity",
+      "file": "SplitsCorrectnessOfHashSplitsVacuity.sol",
+      "rule": "correctnessOfHashSplits",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/correctnessOfHashSplits CONTRACT=SplitsCorrectnessOfHashSplitsVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 8,
+          "pass_canary": 9,
+          "cvl": "(!((receiversHash1 == receiversHash2)) || (((receivers1[0].accountId == receivers2[0].accountId) && (receivers1[0].weight == receivers2[0].weight))))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/correctnessOfHashSplits",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "the `length1 == length2` conjunct of upstream's consequent is discharged by construction rather than checked: both havoc'd arrays have length loop_iter, so the rule cannot see a hash collision between lists of DIFFERENT length. The field-equality conjuncts and the implication's direction (hash equality => input equality, i.e. injectivity) are upstream's.",
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsMoneyNotLostOrCreatedDuringSplit",
+      "file": "SplitsMoneyNotLostOrCreatedDuringSplit.sol",
+      "rule": "moneyNotLostOrCreatedDuringSplit",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/moneyNotLostOrCreatedDuringSplit CONTRACT=SplitsMoneyNotLostOrCreatedDuringSplit OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 23,
+          "pass_canary": 24,
+          "cvl": "((((uint256(userA_splittableBefore) + uint256(userA_collectableBefore)) + uint256(userB_splittableBefore)) + uint256(userB_collectableBefore)) == (((uint256(userA_splittableAfter) + uint256(userA_collectableAfter)) + uint256(userB_splittableAfter)) + uint256(userB_collectableAfter)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/moneyNotLostOrCreatedDuringSplit",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsMoneyNotLostOrCreatedDuringSplitVacuity",
+      "file": "SplitsMoneyNotLostOrCreatedDuringSplitVacuity.sol",
+      "rule": "moneyNotLostOrCreatedDuringSplit",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/moneyNotLostOrCreatedDuringSplit CONTRACT=SplitsMoneyNotLostOrCreatedDuringSplitVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 23,
+          "pass_canary": 24,
+          "cvl": "((((uint256(userA_splittableBefore) + uint256(userA_collectableBefore)) + uint256(userB_splittableBefore)) + uint256(userB_collectableBefore)) == (((uint256(userA_splittableAfter) + uint256(userA_collectableAfter)) + uint256(userB_splittableAfter)) + uint256(userB_collectableAfter)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/moneyNotLostOrCreatedDuringSplit",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsAssetsDoNotInterfereEachOther",
+      "file": "SplitsAssetsDoNotInterfereEachOther.sol",
+      "rule": "assetsDoNotInterfereEachOther",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/assetsDoNotInterfereEachOther CONTRACT=SplitsAssetsDoNotInterfereEachOther OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 22,
+          "pass_canary": 23,
+          "cvl": "(harnessSplittable(userA_Id, assetId2) == uint256(userA_splittableAssetId2_Before))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 24,
+          "pass_canary": 25,
+          "cvl": "(harnessCollectable(userA_Id, assetId2) == uint256(userA_collectableAssetId2_Before))"
+        },
+        {
+          "index": 2,
+          "violation_canary": 26,
+          "pass_canary": 27,
+          "cvl": "(harnessSplittable(userB_Id, assetId2) == uint256(userB_splittableAssetId2_Before))"
+        },
+        {
+          "index": 3,
+          "violation_canary": 28,
+          "pass_canary": 29,
+          "cvl": "(harnessCollectable(userB_Id, assetId2) == uint256(userB_collectableAssetId2_Before))"
+        },
+        {
+          "index": 4,
+          "violation_canary": 30,
+          "pass_canary": 31,
+          "cvl": "(harnessCollectable(userB_Id, assetId1) == uint256(userB_collectableAssetId1_Before))"
+        },
+        {
+          "index": 5,
+          "violation_canary": 32,
+          "pass_canary": 33,
+          "cvl": "(harnessSplittable(userB_Id, assetId1) >= uint256(userB_splittableAssetId1_Before))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/assetsDoNotInterfereEachOther",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 6,
+        "asserts_here": 6,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsAssetsDoNotInterfereEachOtherVacuity",
+      "file": "SplitsAssetsDoNotInterfereEachOtherVacuity.sol",
+      "rule": "assetsDoNotInterfereEachOther",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/assetsDoNotInterfereEachOther CONTRACT=SplitsAssetsDoNotInterfereEachOtherVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 22,
+          "pass_canary": 23,
+          "cvl": "(harnessSplittable(userA_Id, assetId2) == uint256(userA_splittableAssetId2_Before))"
+        },
+        {
+          "index": 1,
+          "violation_canary": 24,
+          "pass_canary": 25,
+          "cvl": "(harnessCollectable(userA_Id, assetId2) == uint256(userA_collectableAssetId2_Before))"
+        },
+        {
+          "index": 2,
+          "violation_canary": 26,
+          "pass_canary": 27,
+          "cvl": "(harnessSplittable(userB_Id, assetId2) == uint256(userB_splittableAssetId2_Before))"
+        },
+        {
+          "index": 3,
+          "violation_canary": 28,
+          "pass_canary": 29,
+          "cvl": "(harnessCollectable(userB_Id, assetId2) == uint256(userB_collectableAssetId2_Before))"
+        },
+        {
+          "index": 4,
+          "violation_canary": 30,
+          "pass_canary": 31,
+          "cvl": "(harnessCollectable(userB_Id, assetId1) == uint256(userB_collectableAssetId1_Before))"
+        },
+        {
+          "index": 5,
+          "violation_canary": 32,
+          "pass_canary": 33,
+          "cvl": "(harnessSplittable(userB_Id, assetId1) >= uint256(userB_splittableAssetId1_Before))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/assetsDoNotInterfereEachOther",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 6,
+        "asserts_here": 6,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    },
+    {
+      "contract": "SplitsSplitReceiverShouldGetMoneyUponSplit",
+      "file": "SplitsSplitReceiverShouldGetMoneyUponSplit.sol",
+      "rule": "splitReceiverShouldGetMoneyUponSplit",
+      "kind": "known-violation",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Splits/generated/splitReceiverShouldGetMoneyUponSplit CONTRACT=SplitsSplitReceiverShouldGetMoneyUponSplit OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 20,
+          "pass_canary": 21,
+          "cvl": "(uint256(userB_splittableAfter) > uint256(userB_splittableBefore))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessAddSplittableTracked",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/splitReceiverShouldGetMoneyUponSplit",
+      "provenance": {
+        "class": "adapted",
+        "verbatim_text": false,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "adaptations": [
+          "cvl1-syntax",
+          "drop-env",
+          "harness-binding"
+        ]
+      }
+    }
+  ]
+}

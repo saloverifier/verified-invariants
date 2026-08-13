@@ -1,0 +1,197 @@
+{
+  "project": "experiments/certora_reverify/projects/Reserve",
+  "contract": "FixLib",
+  "spec": "Fixed.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "reconstructed",
+    "spec": "Fixed.spec",
+    "rules": {
+      "plusCorrectness": {
+        "class": "reconstructed",
+        "report_property": "P-10 plus() correctness [verified]: \"Prove that plus(x,y) == x + y, and revert only if result can't fit into uint192 type.\"",
+        "why": "only the value clause is re-checked; Solidity 0.8 checked arithmetic prunes the revert domain."
+      },
+      "toUintCorrectness": {
+        "class": "reconstructed",
+        "report_property": "P-08 toUint() correctness [verified]: \"Prove that toUint(x,rounding) == x / 1e18 (with rounding), and never reverts.\"",
+        "why": "re-checked for the FLOOR rounding the no-argument toUint(x) overload uses."
+      }
+    },
+    "problems": [],
+    "counts": {
+      "reconstructed": 2
+    },
+    "claim": "NOT a re-verification: 2 rule(s) reconstructed from report prose"
+  },
+  "generated": [
+    {
+      "contract": "ReservePlusCorrectness",
+      "file": "ReservePlusCorrectness.sol",
+      "rule": "plusCorrectness",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Reserve/generated/plusCorrectness CONTRACT=ReservePlusCorrectness OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(sum == (uint256(x) + uint256(y)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStorePlus",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/plusCorrectness",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "P-10 plus() correctness [verified]: \"Prove that plus(x,y) == x + y, and revert only if result can't fit into uint192 type.\"",
+        "why": "only the value clause is re-checked; Solidity 0.8 checked arithmetic prunes the revert domain."
+      }
+    },
+    {
+      "contract": "ReservePlusCorrectnessVacuity",
+      "file": "ReservePlusCorrectnessVacuity.sol",
+      "rule": "plusCorrectness",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Reserve/generated/plusCorrectness CONTRACT=ReservePlusCorrectnessVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 7,
+          "pass_canary": 8,
+          "cvl": "(sum == (uint256(x) + uint256(y)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStorePlus",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/plusCorrectness",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "P-10 plus() correctness [verified]: \"Prove that plus(x,y) == x + y, and revert only if result can't fit into uint192 type.\"",
+        "why": "only the value clause is re-checked; Solidity 0.8 checked arithmetic prunes the revert domain."
+      }
+    },
+    {
+      "contract": "ReserveToUintCorrectness",
+      "file": "ReserveToUintCorrectness.sol",
+      "rule": "toUintCorrectness",
+      "kind": "assert-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Reserve/generated/toUintCorrectness CONTRACT=ReserveToUintCorrectness OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 6,
+          "pass_canary": 7,
+          "cvl": "(whole == (uint256(x) / 1000000000000000000))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStorePlus",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/toUintCorrectness",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "P-08 toUint() correctness [verified]: \"Prove that toUint(x,rounding) == x / 1e18 (with rounding), and never reverts.\"",
+        "why": "re-checked for the FLOOR rounding the no-argument toUint(x) overload uses."
+      }
+    },
+    {
+      "contract": "ReserveToUintCorrectnessVacuity",
+      "file": "ReserveToUintCorrectnessVacuity.sol",
+      "rule": "toUintCorrectness",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/Reserve/generated/toUintCorrectness CONTRACT=ReserveToUintCorrectnessVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 6,
+          "pass_canary": 7,
+          "cvl": "(whole == (uint256(x) / 1000000000000000000))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "harnessStorePlus",
+            "entered_canary": 1,
+            "canary": 2
+          },
+          {
+            "name": "(no call)",
+            "canary": 3
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/toUintCorrectness",
+      "provenance": {
+        "class": "reconstructed",
+        "report_property": "P-08 toUint() correctness [verified]: \"Prove that toUint(x,rounding) == x / 1e18 (with rounding), and never reverts.\"",
+        "why": "re-checked for the FLOOR rounding the no-argument toUint(x) overload uses."
+      }
+    }
+  ]
+}

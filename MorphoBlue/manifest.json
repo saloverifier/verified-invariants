@@ -1,0 +1,1634 @@
+{
+  "project": "experiments/certora_reverify/projects/MorphoBlue",
+  "contract": "Morpho",
+  "spec": "Morpho.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "Morpho.spec",
+    "rules": {
+      "onlyUserCanAuthorizeWithoutSig": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the arms are Morpho's external non-view methods the symbolic pool can feed, so every struct- or bytes-taking method is dropped (manifest `dropped_arms`) \u2014 including `setAuthorizationWithSig`, which upstream's filter excludes anyway. `e.msg.sender` is instantiated at address(this), so `require user != e.msg.sender` constrains one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      },
+      "userCannotLoseSupplyShares": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "userCannotGainBorrowShares": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "userCannotLoseCollateralExceptLiquidate": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "userWithoutBorrowCannotLoseCollateral": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "noTimeTravel": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "lastUpdateNonZero": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "lastUpdateCannotDecrease": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "irmCannotBeDisabled": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      },
+      "lltvCannotBeDisabled": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      },
+      "idToMarketParamsForCreatedMarketCannotChange": {
+        "class": "dropped",
+        "why": "its own local is a `MorphoHarness.Id` (a user-defined value type over bytes32) or a `MarketParams` struct, which no cheatcode havocs \u2014 the rule's pre/post snapshots cannot be taken at all, independently of what the dispatch arms can reach."
+      },
+      "nonceCannotDecrease": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      },
+      "feeInRange": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "borrowLessThanSupply": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "hashOfMarketParamsOf": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "marketParamsOfHashOf": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "onlyEnabledLltv": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "onlyEnabledIrm": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "libIdUnique": {
+        "class": "dropped",
+        "why": "its parameter is a `MorphoHarness.MarketParams`/`Id` struct and the body calls the `Util` harness library (`Util.libId`, `Util.maxFee`). Dispatch mode cannot havoc a struct argument (no cheatcode lowers one), so the arm would be dropped and the invariant checked over nothing."
+      },
+      "sumSupplySharesCorrect": {
+        "class": "dropped",
+        "why": "depends on a CVL ghost (`sumSupplyShares`) maintained by storage hooks; the subset has neither ghosts nor hooks (DESIGN.md known gap #1)."
+      },
+      "sumBorrowSharesCorrect": {
+        "class": "dropped",
+        "why": "depends on a CVL ghost (`sumSupplyShares`) maintained by storage hooks; the subset has neither ghosts nor hooks (DESIGN.md known gap #1)."
+      },
+      "idleAmountLessThanBalance": {
+        "class": "dropped",
+        "why": "depends on the CVL ghost `idleAmount` maintained by storage hooks, which the subset has neither of; it also chains `requireInvariant`s onto the ghost-backed sum invariants, which are dropped for the same reason."
+      },
+      "lltvSmallerThanWad": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`Util.wad()` is upstream's harness library call, transcribed in conf `harness` and reached with the qualifier dropped. The dispatch arms are Morpho's external non-view methods the symbolic pool can feed; every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped (named in manifest `dropped_arms`), so the invariant is preserved over fewer methods than upstream's. Dispatch is STATEFUL at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own argument pool and its own no-call arm, so the run covers every call sequence of length 0, 1 and 2 from the setup state \u2014 the empty one being CVL's `init` obligation. It is still a bounded reading of upstream's induction over all reachable states, not that induction itself.",
+        "adaptations": [
+          "qualified-call",
+          "dispatch-quantification"
+        ]
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/morpho-blue"
+    },
+    "counts": {
+      "weakened": 5,
+      "dropped": 18
+    },
+    "claim": "re-verification of 5 upstream rule(s), 18 dropped"
+  },
+  "generated": [
+    {
+      "contract": "MorphoBlueNonceCannotDecrease",
+      "file": "MorphoBlueNonceCannotDecrease.sol",
+      "rule": "nonceCannotDecrease",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/nonceCannotDecrease CONTRACT=MorphoBlueNonceCannotDecrease OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 26,
+          "pass_canary": 27,
+          "cvl": "((nonceAfter == nonceBefore) || (nonceAfter == (nonceBefore + 1)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/nonceCannotDecrease",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueNonceCannotDecreaseVacuity",
+      "file": "MorphoBlueNonceCannotDecreaseVacuity.sol",
+      "rule": "nonceCannotDecrease",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/nonceCannotDecrease CONTRACT=MorphoBlueNonceCannotDecreaseVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 26,
+          "pass_canary": 27,
+          "cvl": "((nonceAfter == nonceBefore) || (nonceAfter == (nonceBefore + 1)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/nonceCannotDecrease",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueIrmCannotBeDisabled",
+      "file": "MorphoBlueIrmCannotBeDisabled.sol",
+      "rule": "irmCannotBeDisabled",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/irmCannotBeDisabled CONTRACT=MorphoBlueIrmCannotBeDisabled OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 25,
+          "pass_canary": 26,
+          "cvl": "harnessIsIrmEnabled(irm)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/irmCannotBeDisabled",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueIrmCannotBeDisabledVacuity",
+      "file": "MorphoBlueIrmCannotBeDisabledVacuity.sol",
+      "rule": "irmCannotBeDisabled",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/irmCannotBeDisabled CONTRACT=MorphoBlueIrmCannotBeDisabledVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 25,
+          "pass_canary": 26,
+          "cvl": "harnessIsIrmEnabled(irm)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/irmCannotBeDisabled",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueLltvCannotBeDisabled",
+      "file": "MorphoBlueLltvCannotBeDisabled.sol",
+      "rule": "lltvCannotBeDisabled",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/lltvCannotBeDisabled CONTRACT=MorphoBlueLltvCannotBeDisabled OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 25,
+          "pass_canary": 26,
+          "cvl": "harnessIsLltvEnabled(lltv)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/lltvCannotBeDisabled",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueLltvCannotBeDisabledVacuity",
+      "file": "MorphoBlueLltvCannotBeDisabledVacuity.sol",
+      "rule": "lltvCannotBeDisabled",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/lltvCannotBeDisabled CONTRACT=MorphoBlueLltvCannotBeDisabledVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 25,
+          "pass_canary": 26,
+          "cvl": "harnessIsLltvEnabled(lltv)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 15,
+          "canary": 16
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 23,
+          "canary": 24
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/lltvCannotBeDisabled",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the dispatch arms are Morpho's external non-view methods whose parameters the symbolic pool can feed. Every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped from the arm set (the emitter names them in the harness TODOs and in manifest `dropped_arms`), so the quantifier ranges over fewer methods than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueOnlyUserCanAuthorizeWithoutSig",
+      "file": "MorphoBlueOnlyUserCanAuthorizeWithoutSig.sol",
+      "rule": "onlyUserCanAuthorizeWithoutSig",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/onlyUserCanAuthorizeWithoutSig CONTRACT=MorphoBlueOnlyUserCanAuthorizeWithoutSig OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 28,
+          "pass_canary": 29,
+          "cvl": "(authorizedAfter == authorizedBefore)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): `e.msg.sender` instantiated at address(this) \u2014 the harness cannot havoc the caller, so this rule is checked for one sender, not all. Class the rule `weakened` with adaptation `env-instantiation`.",
+        "TODO(agent): `sig:setAuthorizationWithSig(MorphoHarness.Authorization,MorphoHarness.Signature)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 23,
+          "canary": 24
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 25,
+          "canary": 26
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/onlyUserCanAuthorizeWithoutSig",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the arms are Morpho's external non-view methods the symbolic pool can feed, so every struct- or bytes-taking method is dropped (manifest `dropped_arms`) \u2014 including `setAuthorizationWithSig`, which upstream's filter excludes anyway. `e.msg.sender` is instantiated at address(this), so `require user != e.msg.sender` constrains one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueOnlyUserCanAuthorizeWithoutSigVacuity",
+      "file": "MorphoBlueOnlyUserCanAuthorizeWithoutSigVacuity.sol",
+      "rule": "onlyUserCanAuthorizeWithoutSig",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/onlyUserCanAuthorizeWithoutSig CONTRACT=MorphoBlueOnlyUserCanAuthorizeWithoutSigVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 28,
+          "pass_canary": 29,
+          "cvl": "(authorizedAfter == authorizedBefore)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): `e.msg.sender` instantiated at address(this) \u2014 the harness cannot havoc the caller, so this rule is checked for one sender, not all. Class the rule `weakened` with adaptation `env-instantiation`.",
+        "TODO(agent): `sig:setAuthorizationWithSig(MorphoHarness.Authorization,MorphoHarness.Signature)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 17,
+          "canary": 18
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 19,
+          "canary": 20
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 21,
+          "canary": 22
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 23,
+          "canary": 24
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 25,
+          "canary": 26
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "dir": "generated/onlyUserCanAuthorizeWithoutSig",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "parametric over `method f`; the arms are Morpho's external non-view methods the symbolic pool can feed, so every struct- or bytes-taking method is dropped (manifest `dropped_arms`) \u2014 including `setAuthorizationWithSig`, which upstream's filter excludes anyway. `e.msg.sender` is instantiated at address(this), so `require user != e.msg.sender` constrains one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      }
+    },
+    {
+      "contract": "MorphoBlueLltvSmallerThanWad",
+      "file": "MorphoBlueLltvSmallerThanWad.sol",
+      "rule": "lltvSmallerThanWad",
+      "kind": "invariant-dispatch",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/MorphoBlue/generated/lltvSmallerThanWad CONTRACT=MorphoBlueLltvSmallerThanWad OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=4294967295",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 14,
+          "pass_canary": 15,
+          "cvl": "(!(harnessIsLltvEnabled(lltv)) || ((lltv < wad())))"
+        }
+      ],
+      "dispatch": [
+        {
+          "name": "enableIrm",
+          "entered_canary": 2,
+          "canary": 3
+        },
+        {
+          "name": "enableLltv",
+          "entered_canary": 4,
+          "canary": 5
+        },
+        {
+          "name": "setAuthorization",
+          "entered_canary": 6,
+          "canary": 7
+        },
+        {
+          "name": "setFeeRecipient",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "setOwner",
+          "entered_canary": 10,
+          "canary": 11
+        },
+        {
+          "name": "(no call)",
+          "canary": 12
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "accrueInterest",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "borrow",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "createMarket",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "flashLoan",
+          "type": "bytes"
+        },
+        {
+          "name": "liquidate",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "repay",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "setAuthorizationWithSig",
+          "type": "struct Authorization"
+        },
+        {
+          "name": "setFee",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supply",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "supplyCollateral",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdraw",
+          "type": "struct MarketParams"
+        },
+        {
+          "name": "withdrawCollateral",
+          "type": "struct MarketParams"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): accrueInterest dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): borrow dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): createMarket dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): flashLoan dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): liquidate dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): repay dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): setAuthorizationWithSig dropped from dispatch (parameter type 'struct Authorization' not lowerable onto the argument pool)",
+        "TODO(agent): setFee dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supply dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): supplyCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdraw dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)",
+        "TODO(agent): withdrawCollateral dropped from dispatch (parameter type 'struct MarketParams' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "enableIrm",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "enableLltv",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "setAuthorization",
+            "entered_canary": 6,
+            "canary": 7
+          },
+          {
+            "name": "setFeeRecipient",
+            "entered_canary": 8,
+            "canary": 9
+          },
+          {
+            "name": "setOwner",
+            "entered_canary": 10,
+            "canary": 11
+          },
+          {
+            "name": "(no call)",
+            "canary": 12
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "accrueInterest",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "borrow",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "createMarket",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "flashLoan",
+            "type": "bytes"
+          },
+          {
+            "name": "liquidate",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "repay",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "setAuthorizationWithSig",
+            "type": "struct Authorization"
+          },
+          {
+            "name": "setFee",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "supply",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "supplyCollateral",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "withdraw",
+            "type": "struct MarketParams"
+          },
+          {
+            "name": "withdrawCollateral",
+            "type": "struct MarketParams"
+          }
+        ],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/lltvSmallerThanWad",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`Util.wad()` is upstream's harness library call, transcribed in conf `harness` and reached with the qualifier dropped. The dispatch arms are Morpho's external non-view methods the symbolic pool can feed; every method taking a `MarketParams`/`Id` struct or dynamic `bytes` is dropped (named in manifest `dropped_arms`), so the invariant is preserved over fewer methods than upstream's. Dispatch is STATEFUL at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own argument pool and its own no-call arm, so the run covers every call sequence of length 0, 1 and 2 from the setup state \u2014 the empty one being CVL's `init` obligation. It is still a bounded reading of upstream's induction over all reachable states, not that induction itself.",
+        "adaptations": [
+          "qualified-call",
+          "dispatch-quantification"
+        ]
+      }
+    }
+  ]
+}

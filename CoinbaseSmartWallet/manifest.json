@@ -1,0 +1,675 @@
+{
+  "project": "experiments/certora_reverify/projects/CoinbaseSmartWallet",
+  "contract": "MultiOwnable",
+  "spec": "MultiOwnable.spec",
+  "loop_iter": 1,
+  "provenance": {
+    "kind": "upstream",
+    "spec": "MultiOwnable.spec",
+    "rules": {
+      "afterInitialize": {
+        "class": "dropped",
+        "why": "its input is `bytes[] owners`, an array of dynamic byte strings, and it calls `initialize(bytes[])`; no cheatcode havocs either."
+      },
+      "cantInitTwice": {
+        "class": "dropped",
+        "why": "same `bytes[] owners` inputs as afterInitialize, twice over, plus three separate envs the harness has no way to distinguish."
+      },
+      "onlyOwnerCanChangeOwnerAtIndex": {
+        "class": "dropped",
+        "why": "reads and compares dynamic `bytes` (`ownerAtIndex(i)`, `compareBytes`); no cheatcode can havoc a dynamic byte string, so the pre/post snapshots cannot be taken."
+      },
+      "onlyOwnerCanChangeIsOwnerBytes": {
+        "class": "dropped",
+        "why": "keys on a dynamic `bytes account` and calls `isOwnerBytes(bytes)`; no cheatcode can havoc a dynamic byte string."
+      },
+      "OnlyOwnerOrSelf": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's. `e.msg.sender` is additionally instantiated at address(this), the identity the harness's external self-calls run as, so the access-control claim is checked for one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      },
+      "OnlyOwnerSelfOrEntryPoint": {
+        "class": "dropped",
+        "why": "its filter admits only `execute` and `executeBatch`, which live on CoinbaseSmartWallet, not on MultiOwnable (this project's contract) \u2014 every dispatch arm here would be filtered out, leaving nothing to check."
+      },
+      "OnlyEntryPoint": {
+        "class": "dropped",
+        "why": "its filter admits only `validateUserOp` and `executeWithoutChainIdValidation`, both on CoinbaseSmartWallet rather than MultiOwnable \u2014 no arm of this project's dispatch survives the filter."
+      },
+      "newUserIndexMonotonicGrowth": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      },
+      "addNewOwnerCheck": {
+        "class": "dropped",
+        "why": "reads/compares dynamic `bytes` (`ownerAtIndex(i)`, `compareBytes`); no cheatcode can havoc a dynamic byte string (DESIGN.md gap #7)."
+      },
+      "noMoreThanNextOwnerIndex": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "upstream's text, unedited. It reads `ownerAtIndex(i)` only to take its `.length`, so no cheatcode has to havoc a dynamic byte string \u2014 the earlier drop reason was wrong. Carried as a STATEFUL dispatch invariant at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own no-call arm, covering every sequence of length 0, 1 and 2 from the setup state. The weakening is the arm set: `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob the pool cannot feed and are dropped (manifest `dropped_arms`), so the preservation obligation covers fewer methods than upstream's, and the bound is reachability within two calls rather than induction over all reachable states.",
+        "adaptations": [
+          "dispatch-quantification"
+        ]
+      },
+      "emptyInNotAnOwner": {
+        "class": "dropped",
+        "why": "its PARAMETER is a dynamic `bytes`, and no cheatcode in the engine's set havocs one. (The recorded reason previously named `ownerAtIndex`/`compareBytes`, which this invariant does not call \u2014 that text belonged to a different rule.) Note it may be recoverable: the antecedent `empty.length == 0` admits only the zero-length string, and all zero-length byte strings are equal, so `svm.createBytes(0, ...)` would cover the whole meaningful domain. That needs `bytes` lowering, which the emitter does not have."
+      },
+      "ethBalanceDecreaseByMissingAccountFunds": {
+        "class": "dropped",
+        "why": "about the ERC-4337 entry point's prefund accounting, outside MultiOwnable (this project's contract)."
+      },
+      "newUserIndexGrowsBy1": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    "problems": [],
+    "upstream_check": {
+      "checked": true,
+      "matches": true,
+      "clone": "../../repos/smart-wallet"
+    },
+    "counts": {
+      "dropped": 9,
+      "weakened": 4
+    },
+    "claim": "re-verification of 4 upstream rule(s), 9 dropped"
+  },
+  "generated": [
+    {
+      "contract": "CoinbaseWalletNewUserIndexGrowsBy1",
+      "file": "CoinbaseWalletNewUserIndexGrowsBy1.sol",
+      "rule": "newUserIndexGrowsBy1",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/newUserIndexGrowsBy1 CONTRACT=CoinbaseWalletNewUserIndexGrowsBy1 OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "((index_ == _index) || ((_index + 1) == uint256(index_)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): `sig:initialize(bytes[])` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/newUserIndexGrowsBy1",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletNewUserIndexGrowsBy1Vacuity",
+      "file": "CoinbaseWalletNewUserIndexGrowsBy1Vacuity.sol",
+      "rule": "newUserIndexGrowsBy1",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/newUserIndexGrowsBy1 CONTRACT=CoinbaseWalletNewUserIndexGrowsBy1Vacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "((index_ == _index) || ((_index + 1) == uint256(index_)))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): `sig:initialize(bytes[])` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/newUserIndexGrowsBy1",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletNewUserIndexMonotonicGrowth",
+      "file": "CoinbaseWalletNewUserIndexMonotonicGrowth.sol",
+      "rule": "newUserIndexMonotonicGrowth",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/newUserIndexMonotonicGrowth CONTRACT=CoinbaseWalletNewUserIndexMonotonicGrowth OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(index_ >= _index)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/newUserIndexMonotonicGrowth",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletNewUserIndexMonotonicGrowthVacuity",
+      "file": "CoinbaseWalletNewUserIndexMonotonicGrowthVacuity.sol",
+      "rule": "newUserIndexMonotonicGrowth",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/newUserIndexMonotonicGrowth CONTRACT=CoinbaseWalletNewUserIndexMonotonicGrowthVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(index_ >= _index)"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/newUserIndexMonotonicGrowth",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletOnlyOwnerOrSelf",
+      "file": "CoinbaseWalletOnlyOwnerOrSelf.sol",
+      "rule": "OnlyOwnerOrSelf",
+      "kind": "parametric-rule",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/OnlyOwnerOrSelf CONTRACT=CoinbaseWalletOnlyOwnerOrSelf OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(!((!isReverted)) || (ownerBefore))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): `e.msg.sender` instantiated at address(this) \u2014 the harness cannot havoc the caller, so this rule is checked for one sender, not all. Class the rule `weakened` with adaptation `env-instantiation`.",
+        "TODO(agent): `sig:removeLastOwner(uint256,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature.",
+        "TODO(agent): `sig:removeOwnerAtIndex(uint256,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature.",
+        "TODO(agent): `sig:upgradeToAndCall(address,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/OnlyOwnerOrSelf",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's. `e.msg.sender` is additionally instantiated at address(this), the identity the harness's external self-calls run as, so the access-control claim is checked for one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletOnlyOwnerOrSelfVacuity",
+      "file": "CoinbaseWalletOnlyOwnerOrSelfVacuity.sol",
+      "rule": "OnlyOwnerOrSelf",
+      "kind": "vacuity-twin",
+      "expected": "cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/OnlyOwnerOrSelf CONTRACT=CoinbaseWalletOnlyOwnerOrSelfVacuity OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 13,
+          "pass_canary": 14,
+          "cvl": "(!((!isReverted)) || (ownerBefore))"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): `e.msg.sender` instantiated at address(this) \u2014 the harness cannot havoc the caller, so this rule is checked for one sender, not all. Class the rule `weakened` with adaptation `env-instantiation`.",
+        "TODO(agent): `sig:removeLastOwner(uint256,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature.",
+        "TODO(agent): `sig:removeOwnerAtIndex(uint256,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature.",
+        "TODO(agent): `sig:upgradeToAndCall(address,bytes)` names no dispatch arm \u2014 the comparison against it is always false, which is not what upstream's rule says. Add the method to conf `dispatch` or check the signature."
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [],
+        "notes": []
+      },
+      "gates": {},
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 8,
+          "canary": 9
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 10,
+          "canary": 11
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "dir": "generated/OnlyOwnerOrSelf",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "`method f` is realized as a dispatch over MultiOwnable's external methods; `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob that no cheatcode can havoc, so they are dropped from the arm set (manifest `dropped_arms`) and the quantifier is narrower than upstream's. `e.msg.sender` is additionally instantiated at address(this), the identity the harness's external self-calls run as, so the access-control claim is checked for one caller rather than all.",
+        "adaptations": [
+          "dispatch-quantification",
+          "calldataarg-expansion",
+          "env-instantiation"
+        ]
+      }
+    },
+    {
+      "contract": "CoinbaseWalletNoMoreThanNextOwnerIndex",
+      "file": "CoinbaseWalletNoMoreThanNextOwnerIndex.sol",
+      "rule": "noMoreThanNextOwnerIndex",
+      "kind": "invariant-dispatch",
+      "expected": "no-cex",
+      "func": "test()",
+      "run_command": "make all CONTRACT_DIR=experiments/certora_reverify/projects/CoinbaseSmartWallet/generated/noMoreThanNextOwnerIndex CONTRACT=CoinbaseWalletNoMoreThanNextOwnerIndex OPTIMIZE=0 VIA_IR=0 FUNC=\"test()\" LOGS_DIR=experiments/certora_reverify/logs SOLVER_TIMEOUT=5000",
+      "asserts": [
+        {
+          "index": 0,
+          "violation_canary": 8,
+          "pass_canary": 9,
+          "cvl": "(!(((i >= nextOwnerIndex()) && (nextOwnerIndex() < type(uint256).max))) || ((ownerAtIndex(i).length == 0)))"
+        }
+      ],
+      "dispatch": [
+        {
+          "name": "addOwnerAddress",
+          "entered_canary": 2,
+          "canary": 3
+        },
+        {
+          "name": "addOwnerPublicKey",
+          "entered_canary": 4,
+          "canary": 5
+        },
+        {
+          "name": "(no call)",
+          "canary": 6
+        }
+      ],
+      "dropped_arms": [
+        {
+          "name": "removeLastOwner",
+          "type": "bytes"
+        },
+        {
+          "name": "removeOwnerAtIndex",
+          "type": "bytes"
+        }
+      ],
+      "assumed_invariants": [],
+      "todos": [
+        "TODO(agent): removeLastOwner dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)",
+        "TODO(agent): removeOwnerAtIndex dropped from dispatch (parameter type 'bytes' not lowerable onto the argument pool)"
+      ],
+      "stateful_dispatch": {
+        "depth": 1,
+        "arms": [
+          {
+            "name": "addOwnerAddress",
+            "entered_canary": 2,
+            "canary": 3
+          },
+          {
+            "name": "addOwnerPublicKey",
+            "entered_canary": 4,
+            "canary": 5
+          },
+          {
+            "name": "(no call)",
+            "canary": 6
+          }
+        ],
+        "dropped_arms": [
+          {
+            "name": "removeLastOwner",
+            "type": "bytes"
+          },
+          {
+            "name": "removeOwnerAtIndex",
+            "type": "bytes"
+          }
+        ],
+        "notes": []
+      },
+      "gates": {},
+      "dir": "generated/noMoreThanNextOwnerIndex",
+      "provenance": {
+        "class": "weakened",
+        "verbatim_text": true,
+        "asserts_upstream": 1,
+        "asserts_here": 1,
+        "why": "upstream's text, unedited. It reads `ownerAtIndex(i)` only to take its `.length`, so no cheatcode has to havoc a dynamic byte string \u2014 the earlier drop reason was wrong. Carried as a STATEFUL dispatch invariant at `dispatch_depth` 2: the pre-state is reached by a sequence of two havoc'd-selector calls, each step with its own no-call arm, covering every sequence of length 0, 1 and 2 from the setup state. The weakening is the arm set: `removeOwnerAtIndex` and `removeLastOwner` take a dynamic `bytes` owner blob the pool cannot feed and are dropped (manifest `dropped_arms`), so the preservation obligation covers fewer methods than upstream's, and the bound is reachability within two calls rather than induction over all reachable states.",
+        "adaptations": [
+          "dispatch-quantification"
+        ]
+      }
+    }
+  ]
+}
